@@ -1,6 +1,8 @@
 # Claim-to-evidence table (financial-document-rag)
 
-Evidence types: **README-reported** (author's original run, not reproduced), **regenerated** (recomputed from committed output files), **test** (offline unit tests), **CI** (GitHub Actions run), **not run**. Status labels: VERIFIED / PARTIAL / BLOCKED / PROPOSED / UNSUPPORTED. State as of branch `improve/portfolio-refinement`; update when the evidence changes.
+Evidence types: **README-reported** (author's original run, not reproduced), **regenerated** (recomputed from committed output files), **test** (offline unit tests), **CI** (GitHub Actions run), **not run**. Status labels: VERIFIED / PARTIAL / BLOCKED / PROPOSED / UNSUPPORTED. State as of November 2026; update when the evidence changes.
+The README was rewritten in December 2026; the unmeasured speed, cost and expected-gain claims listed below were removed from it.
+
 
 | Claim | Status | Evidence type | Where | Caveat |
 |---|---|---|---|---|
@@ -18,6 +20,6 @@ Evidence types: **README-reported** (author's original run, not reproduced), **r
 | Deterministic numeric / groundedness-proxy / citation / abstention checks | VERIFIED (code); heuristic by design | test | `src/answer_checks.py`, `tests/test_answer_checks.py` | Heuristics; semantic correctness always needs a human |
 | EDGAR recovery of nine 10-Ks (JPM, BAC, C; FY2022-2024) with provenance manifest; fiscal year and period read from each filing | VERIFIED | full run + tests | `data/raw_filings/manifest.json`, `scripts/fetch_filings.py`, `tests/test_machine_check_candidates.py` | Downloaded 2026-11-12; HTML locators are print-break units, not printed page numbers; filings are local only |
 | v2 evaluation set | PARTIAL | Claude-drafted gold, machine-checked | `data/eval/eval_questions_v2.json`, `scripts/machine_check_candidates.py` | 19 machine-checked, 0 human-validated; nothing is scorable |
-| CI (ruff + pytest) | VERIFIED | CI | run 43312329331 (head 19f12db) | Later local commits not yet pushed/run |
+| CI (ruff + pytest) | VERIFIED | CI | run 43312329331 (head 19f12db) | Later commits are checked by CI on main |
 | Answers cite passages (`[S#]`) and citations are checked against retrieved passages | PARTIAL | test (stubbed) | `src/rag_pipeline.py`, `tests/test_rag_pipeline.py` | Never run with a real model; models may cite wrongly or not at all |
 | Live answers on a validated set; answer accuracy of any v2 run | BLOCKED | not run | none | Needs filings, human validation, OpenAI key and approved spend |
